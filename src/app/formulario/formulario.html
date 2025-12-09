@@ -1,0 +1,277 @@
+<div class="d-flex justify-content-center align-items-start mt-4">
+  <div class="formulario-card p-4 mb-5">
+
+<!-- ------------- FORMULARIO DE ALTA --------------- -->
+<h5 class="mt-3">Registrar nueva tarea</h5>
+
+<div class="row mt-2">
+<div class="col-md-2">
+  <label for="id" class="form-label">ID</label>
+  <input
+    id="id"
+    type="number"
+    class="form-control"
+    [(ngModel)]="id"
+    name="id"
+    min="1"
+  />
+</div>
+  <div class="col-md-4">
+    <label for="titulo" class="form-label">Título</label>
+    <input
+      id="titulo"
+      class="form-control"
+      [(ngModel)]="titulo"
+      name="titulo"
+    />
+  </div>
+
+  <div class="col-md-6">
+    <label for="descripcion" class="form-label">Descripción</label>
+    <input
+      id="descripcion"
+      class="form-control"
+      [(ngModel)]="descripcion"
+      name="descripcion"
+    />
+  </div>
+
+  <div class="col-md-3 mt-2">
+    <label for="fecha" class="form-label">Fecha de inicio</label>
+    <input
+      id="fecha"
+      type="date"
+      class="form-control"
+      [(ngModel)]="fecha"
+      name="fecha"
+    />
+  </div>
+
+  <div class="col-md-3 mt-2">
+    <label for="nombre" class="form-label">Nombre</label>
+    <input
+      id="nombre"
+      class="form-control"
+      [(ngModel)]="nombre"
+      name="nombre"
+    />
+  </div>
+
+  <div class="col-md-2 mt-2">
+    <label for="idProyecto" class="form-label">ID Proyecto</label>
+    <input
+      id="idProyecto"
+      class="form-control"
+      [(ngModel)]="idProyecto"
+      name="idProyecto"
+    />
+  </div>
+
+  <div class="col-md-2 mt-2">
+    <label for="comentInicial" class="form-label">Comentarios</label>
+    <input
+      id="comentInicial"
+      class="form-control"
+      [(ngModel)]="comentariosIniciales"
+      name="comentariosIniciales"
+    />
+  </div>
+
+  <div class="col-md-2 mt-2">
+    <label for="estatusAlta" class="form-label">Status</label>
+    <select
+      id="estatusAlta"
+      class="form-select"
+      [(ngModel)]="statusAlta"
+      name="statusAlta"
+    >
+      <option *ngFor="let e of ESTATUS_OPCIONES" [value]="e">{{ e }}</option>
+    </select>
+  </div>
+</div>
+
+<div class="mt-3">
+  <button class="btn btn-success me-2" type="button" (click)="registrar()">
+    Registrar tarea
+  </button>
+
+  <button class="btn btn-secondary" type="button" (click)="limpiarTabla()">
+    Limpiar tabla
+  </button>
+</div>
+
+<hr class="mt-4" />
+
+<!-- ------------- FILTRO --------------- -->
+<div class="mb-3">
+  <label for="filtro" class="form-label">Filtrar por estatus:</label>
+  <select
+    id="filtro"
+    class="form-select w-25"
+    [(ngModel)]="statusFilter"
+    name="statusFilter"
+  >
+    <option value="Todos">Todos</option>
+    <option *ngFor="let e of ESTATUS_OPCIONES" [value]="e">
+      {{ e }}
+    </option>
+  </select>
+</div>
+
+<!-- ------------- TABLA --------------- -->
+<table class="table table-bordered">
+  <thead class="table-primary">
+    <tr>
+      <th>ID</th>
+      <th>Título</th>
+      <th>Descripción</th>
+      <th>Fecha</th>
+      <th>Nombre</th>
+      <th>ID Proyecto</th>
+      <th>Comentarios</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr
+      *ngFor="let t of listaFiltrada; let i = index"
+      (dblclick)="seleccionar(i)"
+      style="cursor: pointer"
+      [class.table-active]="tareaSeleccionada === t"
+    >
+      <td>{{ t.id }}</td>
+      <td>{{ t.titulo }}</td>
+      <td>{{ t.descripcion }}</td>
+      <td>{{ t.fecha }}</td>
+      <td>{{ t.nombre }}</td>
+      <td>{{ t.idProyecto }}</td>
+      <td>{{ t.comentarios }}</td>
+      <td>{{ t.status }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ------------- SECCIÓN CONSULTA / CAMBIOS --------------- -->
+<div *ngIf="tareaSeleccionada as ts" class="border p-3 mt-3 bg-white">
+  <h5>Sección de cambios (tarea seleccionada)</h5>
+  <p class="text-muted">
+    Da doble clic en una fila de la tabla para cargar la tarea aquí.
+  </p>
+
+  <div class="row g-3">
+    <div class="col-md-2">
+      <label for="detalleId" class="form-label">ID</label>
+      <input
+        id="detalleId"
+        type="text"
+        class="form-control"
+        [value]="ts.id"
+        readonly
+      />
+    </div>
+
+    <div class="col-md-4">
+      <label for="detalleTitulo" class="form-label">Título</label>
+      <input
+        id="detalleTitulo"
+        type="text"
+        class="form-control"
+        [value]="ts.titulo"
+        readonly
+      />
+    </div>
+
+    <div class="col-md-6">
+      <label for="detalleDescripcion" class="form-label">Descripción</label>
+      <input
+        id="detalleDescripcion"
+        type="text"
+        class="form-control"
+        [value]="ts.descripcion"
+        readonly
+      />
+    </div>
+
+    <div class="col-md-3">
+      <label for="detalleFecha" class="form-label">Fecha de inicio</label>
+      <input
+        id="detalleFecha"
+        type="text"
+        class="form-control"
+        [value]="ts.fecha"
+        readonly
+      />
+    </div>
+
+    <div class="col-md-3">
+      <label for="detalleNombre" class="form-label">Nombre</label>
+      <input
+        id="detalleNombre"
+        type="text"
+        class="form-control"
+        [value]="ts.nombre"
+        readonly
+      />
+    </div>
+
+    <div class="col-md-3">
+      <label for="detalleProyecto" class="form-label">ID Proyecto</label>
+      <input
+        id="detalleProyecto"
+        type="text"
+        class="form-control"
+        [value]="ts.idProyecto"
+        readonly
+      />
+    </div>
+
+    <div class="col-md-3">
+      <label for="detalleComentarios" class="form-label">Comentarios</label>
+      <textarea
+        id="detalleComentarios"
+        class="form-control"
+        rows="2"
+        [value]="ts.comentarios"
+        readonly
+      ></textarea>
+    </div>
+
+    <div class="col-md-3">
+      <label for="detalleStatus" class="form-label">Status</label>
+      <!-- Solo aquí se puede cambiar el status -->
+      <select
+        id="detalleStatus"
+        class="form-select"
+        [(ngModel)]="editableStatus"
+        name="editableStatus"
+      >
+        <option *ngFor="let e of ESTATUS_OPCIONES" [value]="e">
+          {{ e }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-9">
+      <label for="nuevoComentario" class="form-label"
+        >Nuevo comentario (se agregará con fecha)</label
+      >
+      <textarea
+        id="nuevoComentario"
+        class="form-control"
+        rows="2"
+        [(ngModel)]="nuevoComentario"
+        name="nuevoComentario"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <button
+      class="btn btn-warning"
+      type="button"
+      (click)="actualizarTarea()">
+      Actualizar tarea
+    </button>
+     </div>
+  </div>
+</div>
